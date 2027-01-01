@@ -17,7 +17,7 @@ Philosophical interpretations and physical correspondences are explicitly separa
 
 ## Verified results summary
 
-`python verify_all.py` compiles the four vendored dependency modules **from source** (`vendor/qn_lean/`, byte-identical copies of the author's `nonempty-seed-lean` modules `QnPeano`, `PhysicsAlgebra`, `SupplementaryMath`, `QuantumStructures`), then compiles the two main modules and runs `#print axioms` on all **38 public theorems**.
+`python verify_all.py` compiles the four vendored dependency modules **from source** (`vendor/qn_lean/`, byte-identical copies of the author's `nonempty-seed-lean` modules `QnPeano`, `PhysicsAlgebra`, `SupplementaryMath`, `QuantumStructures`), then compiles the two main modules and runs `#print axioms` on all **48 public theorems**.
 
 - `PositionRealization.lean` (**22 public theorems**, namespace `PositionRealization`):
   - Weight operator `W` and factorization `c† = U ∘ W` (`adOp_eq_Ushift_comp_weightOp`);
@@ -27,14 +27,16 @@ Philosophical interpretations and physical correspondences are explicitly separa
   - Position-relabeling invariance and covariance: `relabelOcc_sum`, `[R_σ, Ntot] = 0` (`Lrelabel_intertwine_NtotM`), and `a†_{σ(j)} ∘ R_σ = R_σ ∘ a†_j` (`adM_intertwine_relabel`);
   - Sector basis linear independence and exact subspace dimension `Module.finrank = C(M+N, N)` (`sector_finrank_eq_choose`), invariant under relabeling (`relabeled_sector_finrank_eq_choose`).
 
-- `CountingAndCost.lean` (**16 public theorems**, namespace `CountingCost`):
+- `CountingAndCost.lean` (**26 public theorems**, namespace `CountingCost`):
   - Iterated creation vs pure shift: `(c†)^k |0⟩ = √(k!) |k⟩` (`createIter_eq_sqrt_factorial`), exact Fock inner products (`createIter_inner_self`, `shiftIter_inner_self`), and squared norm ratio `= k!` (`creation_to_shift_inner_ratio`);
   - Explicit position–weight commutator on basis vectors (`comm_weightOp_Ushift_ket`);
   - Factorial identity `N! * C(s+N-1, N) = s.ascFactorial N` (`factorial_mul_choose_eq_ascFactorial`);
   - Bose bunching ratio bounds `1 ≤ R_s(N) ≤ exp(N(N-1)/(2s))` (`risingRatio_sandwich`, with explicit `choose` form `risingRatio_eq_factorial_choose_div`), which imply the dilute-limit recovery of `s^N/N!` for `N_r^2/s_r → 0`;
-  - Finite probability entropy bound `H(p) ≤ ln χ` (`probEntropy_le_log`) and its attainment by the uniform distribution (`probEntropy_uniform`) — an exact analytic core for the bond-dimension–entropy inequality without placeholders.
+  - Finite probability entropy bound `H(p) ≤ ln χ` (`probEntropy_le_log`) and its attainment by the uniform distribution (`probEntropy_uniform`) — an exact analytic core for the bond-dimension–entropy inequality without placeholders;
+  - Exact point spectrum of the number operator on algebraic Fock space: every eigenvalue on a nonzero finitely supported vector is a natural number and every eigenspace is 1-dimensional (`numOp_apply_coord`, `numOp_eigen_nat_iff`, `numOp_eigenvalue_unique`);
+  - Distinction between particle-slot permutation invariance (`labelCount_sum`, `labelCount_comp_perm`: particle-label exchange leaves occupation states invariant) and mode-position relabeling as a unitary permutation representation on basis states (`relabelOcc_injective`, `relabelOcc_eq_self_iff`, `relabelOcc_ne_of_value_ne`, `mfockInner_mketM`, `Lrelabel_basis_inner_preserved`).
 
-`#print axioms` reports only `[propext, Classical.choice, Quot.sound]` for every one of the 38 theorems (`sorryAx = 0`). See `verification_report.json` and `axiom_audit.log`.
+`#print axioms` reports only `[propext, Classical.choice, Quot.sound]` for every one of the 48 theorems (`sorryAx = 0`). See `verification_report.json` and `axiom_audit.log`.
 
 ## Numerical replay
 
@@ -45,7 +47,9 @@ Philosophical interpretations and physical correspondences are explicitly separa
 - Exact lower bounds and 60-digit upper bounds for `R_s(N)`;
 - Dilute-limit sequence `s_r = r^4, N_r = r` converging to `R = 1`;
 - Exact rational two-mode commutator `[diag(e₀,e₁), X]` vanishing iff `e₀ = e₁`;
-- 60-digit entropy bound `H(p) ≤ ln χ` checks and uniform-attainment checks.
+- 60-digit entropy bound `H(p) ≤ ln χ` checks and uniform-attainment checks;
+- Brute-force verification of $S_N$ particle-slot permutation orbits over all labelled tuples (orbit invariance of `labelCount` and orbit count `= C(s+N-1,N)`);
+- Entropy per particle extensivity checks with `lgamma`, doubling-nonextensivity check of naive `s^N` counting, and `ρ·Δs(ρ) → 1/2` convergence checks.
 
 ## Reproducing on another machine
 
