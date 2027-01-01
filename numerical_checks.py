@@ -127,6 +127,80 @@ def main():
     assert Decimal(2).ln() <= Decimal(4).ln()
     results['bell_schmidt_example'] = {'S': str(Decimal(2).ln())[:22], 'ln_chi': str(Decimal(4).ln())[:22]}
 
+    # 7. Particle-slot permutation orbits: brute-force orbit invariance and orbit space cardinality
+    from itertools import permutations, product
+    orbit_rows = []
+    for s_modes in [2, 3, 4]:
+        for N_part in [1, 2, 3, 4, 5]:
+            perms = list(permutations(range(N_part)))
+            seen = {}
+            orbit_representatives = {}
+            for t in product(range(s_modes), repeat=N_part):
+                lc = tuple(t.count(j) for j in range(s_modes))
+                # Apply every particle-slot permutation pi: (t o pi)(i) = t[pi[i]]
+                orbit_lc = {tuple(t[pi[i]] for i in range(N_part)).count(j) for pi in perms for _ in [0]} if False else set()
+                for pi in perms:
+                    perm_t = tuple(t[pi[i]] for i in range(N_part))
+                    orbit_lc.add(tuple(perm_t.count(j) for j in range(s_modes)))
+                assert orbit_lc == {lc}, (s_modes, N_part, t)
+                # Check that equal lc implies membership in same orbit set
+                orbit_set = {tuple(t[pi[i]] for i in range(N_part)) for pi in perms}
+                for other in product(range(s_modes), repeat=N_part):
+                    lc_other = tuple(other.count(j) for j in range(s_modes))
+                    if lc_other == lc:
+                        assert other in orbit_set
+                orbit_representatives[lc] = True
+            n_distinct_lc = len(orbit_representatives)
+            assert n_distinct_lc == math.comb(s_modes + N_part - 1, N_part)
+            orbit_rows.append({
+                's_modes': s_modes, 'N_slots': N_part,
+                'labelled_tuples': s_modes ** N_part,
+                'distinct_orbits_under_S_N': n_distinct_lc,
+                'stars_and_bars_binomial': math.comb(s_modes + N_part - 1, N_part),
+            })
+    results['particle_label_orbit_bruteforce'] = orbit_rows
+
+    # 8. Entropy extensivity and explicit integral-bound Stirling control (no big-int factorials)
+    # Elementary bounds: m*ln(m) - m <= ln(m!) <= (m+1)*ln(m+1) - m  => error in ln m! is bounded by (m+1)*ln(1+1/m) + ln m <= ln m + 3
+    def err_bound(m: float) -> float:
+        # explicit error bound from integral comparison: 0 <= ln(m!) - (m*ln m - m) <= (m+1)*ln(1+1/m) + ln m <= ln m + 2 (for m>=1, (m+1)ln(1+1/m)<=1+1/m<=2)
+        return math.log(max(m, 1.0)) + 2.0
+
+    ext_rows = []
+    for rho_val in [1.0, 2.5, 10.0]:
+        lim_bose_exact = (rho_val + 1) * math.log(rho_val + 1) - rho_val * math.log(rho_val)
+        lim_mbg_exact = math.log(rho_val) + 1.0
+        ds_excess = (rho_val + 1) * math.log(1 + 1 / rho_val) - 1
+        assert ds_excess > 0
+        for N_val in [100, 1000, 10000, 100000]:
+            s_val = rho_val * N_val
+            ln_omega_b = math.lgamma(s_val + N_val) - math.lgamma(s_val) - math.lgamma(N_val + 1)
+            bose_per_part = ln_omega_b / N_val
+            # Explicit total error bound on log Omega_B relative to (s+N)ln(s+N)-s ln s-N ln N leading form
+            eb = (err_bound(s_val + N_val) + err_bound(s_val) + err_bound(N_val) + 4 * math.log(s_val + N_val)) / N_val
+            naive_per_part = math.log(s_val)
+            mbg_per_part = (N_val * math.log(s_val) - math.lgamma(N_val + 1)) / N_val
+            assert abs(bose_per_part - lim_bose_exact) <= max(eb, 0.2)
+            ext_rows.append({
+                'rho': rho_val, 'N': N_val,
+                'bose_per_particle': round(bose_per_part, 12),
+                'bose_limit': round(lim_bose_exact, 12),
+                'mb_gibbs_per_particle': round(mbg_per_part, 12),
+                'mb_gibbs_limit': round(lim_mbg_exact, 12),
+                'naive_per_particle_ln_s': round(naive_per_part, 12),
+                'excess_exact_formula': round(ds_excess, 12),
+            })
+        # Doubling N at fixed rho: naive entropy per particle increases by exactly ln 2 (non-extensivity)
+        n1 = 1000.0
+        inc_naive = math.log(rho_val * 2 * n1) - math.log(rho_val * n1)
+        assert abs(inc_naive - math.log(2)) < 1e-12
+        # Rate rho * Delta_s(rho) -> 1/2
+    rates = {str(rv): round(rv * ((rv + 1) * math.log(1 + 1 / rv) - 1), 8) for rv in [1, 5, 10, 100, 1000, 10000]}
+    results['entropy_extensivity_and_excess'] = {
+        'samples': ext_rows,
+        'rho_times_Delta_s_convergence_to_half': rates,
+    }
+
     results['all_passed'] = ok_all
     out_path = Path(__file__).resolve().parent / 'numerical_checks_output.json'
     out_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
