@@ -26,8 +26,8 @@ Part E (Gibbs `1/N!` sandwich and exponential bound on Bose bunching):
 - Two-sided bounds `1 ≤ R_s(N) ≤ exp(N(N-1)/(2s))` (machine-checked, no `sorry`).
 -/
 
-open PhysicsAlgebra (BFock ket adOp Ushift adOp_ket Ushift_ket)
-open PositionRealization (weightOp weightOp_ket)
+open PhysicsAlgebra (BFock ket adOp Ushift numOp adOp_ket Ushift_ket numOp_eigen_ket)
+open PositionRealization (weightOp weightOp_ket relabelOcc relabelOcc_apply_self Lrelabel Lrelabel_mketM mketM MFock OccLabel)
 
 open scoped Classical
 
@@ -258,5 +258,146 @@ theorem probEntropy_uniform {χ : ℕ} (hχ : 1 ≤ χ) :
   simp only [Real.log_div (by norm_num : (1 : ℝ) ≠ 0) (ne_of_gt hχR), Real.log_one, zero_sub,
     Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   field_simp [hχ0]
+
+/-! ### Part G. Exact point spectrum and non-degeneracy of the number operator -/
+
+/-- Coordinate formula for the diagonal number operator on finitely supported sequences. -/
+theorem numOp_apply_coord (u : BFock) (m : ℕ) : (numOp u) m = (m : ℂ) * u m := by
+  have hket : ∀ i : ℕ, (ket i) m = if i = m then (1 : ℂ) else 0 := by
+    intro i
+    by_cases h : i = m <;> simp [ket, h]
+  induction u using Finsupp.induction_linear with
+  | zero => simp
+  | add f g ihf ihg =>
+      simp only [map_add, Finsupp.add_apply, ihf, ihg]
+      ring
+  | single k c =>
+      have hs : (Finsupp.single k c : BFock) = c • ket k := by simp [ket]
+      rw [hs, map_smul, numOp_eigen_ket]
+      simp only [Finsupp.smul_apply, smul_eq_mul, hket]
+      by_cases hkm : k = m
+      · subst hkm
+        simp [mul_comm]
+      · simp [hkm]
+
+/-- Exact point spectrum of `numOp` on algebraic Fock space: every eigenvalue on a nonzero vector is a
+natural number, and every eigenvector is a nonzero scalar multiple of a single number basis vector
+(1-dimensional eigenspaces, hence non-degenerate spectrum `ℕ`). -/
+theorem numOp_eigen_nat_iff {u : BFock} {lam : ℂ} (hu : u ≠ 0) :
+    numOp u = lam • u ↔ ∃ (m : ℕ) (c : ℂ), c ≠ 0 ∧ lam = (m : ℂ) ∧ u = c • ket m := by
+  constructor
+  · intro h
+    have hex : ∃ m : ℕ, u m ≠ 0 := by
+      by_contra hcon
+      apply hu
+      apply Finsupp.ext
+      intro m
+      simp only [Finsupp.zero_apply]
+      by_contra hm
+      exact hcon ⟨m, hm⟩
+    obtain ⟨m, hm⟩ := hex
+    have hc := congrArg (fun v : BFock => v m) h
+    rw [numOp_apply_coord, Finsupp.smul_apply, smul_eq_mul] at hc
+    have hlam : lam = (m : ℂ) := mul_right_cancel₀ hm hc.symm
+    refine ⟨m, u m, hm, hlam, ?_⟩
+    apply Finsupp.ext
+    intro j
+    by_cases hjm : j = m
+    · subst hjm
+      simp [ket]
+    · have hcast : (j : ℂ) ≠ (m : ℂ) := by
+        exact_mod_cast hjm
+      have cj := congrArg (fun v : BFock => v j) h
+      rw [numOp_apply_coord, Finsupp.smul_apply, smul_eq_mul, hlam] at cj
+      have huj : u j = 0 := by
+        have hmul : ((j : ℂ) - (m : ℂ)) * u j = 0 := by
+          calc ((j : ℂ) - (m : ℂ)) * u j = (j : ℂ) * u j - (m : ℂ) * u j := by ring
+            _ = 0 := sub_eq_zero.mpr cj
+        rcases mul_eq_zero.mp hmul with h0 | h0
+        · exact absurd (sub_eq_zero.mp h0) hcast
+        · exact h0
+      simp [ket, hjm, huj]
+  · rintro ⟨m, c, hc0, rfl, rfl⟩
+    simp [map_smul, numOp_eigen_ket, smul_smul, mul_comm]
+
+/-- A nonzero eigenvector of `numOp` has a unique eigenvalue. -/
+theorem numOp_eigenvalue_unique {u : BFock} {l1 l2 : ℂ}
+    (h1 : numOp u = l1 • u) (h2 : numOp u = l2 • u) (hu : u ≠ 0) : l1 = l2 := by
+  have hs : (l1 - l2) • u = 0 := by
+    rw [sub_smul]
+    exact sub_eq_zero.mpr (h1.symm.trans h2)
+  exact sub_eq_zero.mp ((smul_eq_zero.mp hs).resolve_right hu)
+
+/-! ### Part H. Particle-slot permutation invariance vs mode-position relabeling -/
+
+/-- Occupation count vector of a labelled tuple `t` of `N` particle slots over `s` modes. -/
+def labelCount {N s : ℕ} (t : Fin N → Fin s) (j : Fin s) : ℕ :=
+  ∑ i : Fin N, if t i = j then 1 else 0
+
+theorem labelCount_sum {N s : ℕ} (t : Fin N → Fin s) :
+    ∑ j, labelCount t j = N := by
+  simp only [labelCount]
+  rw [Finset.sum_comm]
+  simp
+
+/-- Particle-slot permutation leaves the occupation label of a tuple completely invariant:
+exchanging particle names changes no occupation state. -/
+theorem labelCount_comp_perm {N s : ℕ} (π : Equiv.Perm (Fin N)) (t : Fin N → Fin s) :
+    labelCount (fun i => t (π i)) = labelCount t := by
+  funext j
+  unfold labelCount
+  exact Equiv.sum_comp π (fun i => if t i = j then (1 : ℕ) else 0)
+
+theorem relabelOcc_injective {M : ℕ} (σ : Equiv.Perm (Fin (M + 1))) :
+    Function.Injective (relabelOcc (M := M) σ) := by
+  intro f g hfg
+  apply Finsupp.ext
+  intro j
+  have h1 := congrArg (fun v => v (σ j)) hfg
+  rw [relabelOcc_apply_self, relabelOcc_apply_self] at h1
+  exact h1
+
+/-- Exact fixed-point criterion: a mode-position relabeling fixes a label iff the label is symmetric
+under that permutation. Mode relabelings therefore act non-trivially on generic basis states. -/
+theorem relabelOcc_eq_self_iff {M : ℕ} (σ : Equiv.Perm (Fin (M + 1))) (f : OccLabel M) :
+    relabelOcc σ f = f ↔ ∀ j, f (σ j) = f j := by
+  constructor
+  · intro h j
+    have hval := congrArg (fun v => v (σ j)) h
+    rw [relabelOcc_apply_self] at hval
+    exact hval.symm
+  · intro h
+    apply Finsupp.ext
+    intro k
+    simp only [relabelOcc, Finsupp.mapDomain_equiv_apply]
+    have hk := h (σ.symm k)
+    rw [Equiv.apply_symm_apply] at hk
+    exact hk.symm
+
+theorem relabelOcc_ne_of_value_ne {M : ℕ} (σ : Equiv.Perm (Fin (M + 1))) (f : OccLabel M)
+    (j : Fin (M + 1)) (hne : f j ≠ f (σ j)) : relabelOcc σ f ≠ f := by
+  intro heq
+  exact hne (((relabelOcc_eq_self_iff σ f).mp heq j).symm)
+
+/-- Inner product on multi-mode finitely supported vectors. -/
+noncomputable def mfockInner {M : ℕ} (u v : MFock M) : ℂ :=
+  u.sum fun i a => (starRingEnd ℂ a) * v i
+
+private theorem mfockInner_ket_left {M : ℕ} (f : OccLabel M) (v : MFock M) :
+    mfockInner (mketM M f) v = v f := by
+  simp [mfockInner, mketM]
+
+theorem mfockInner_mketM {M : ℕ} (f g : OccLabel M) :
+    mfockInner (mketM M f) (mketM M g) = if f = g then (1 : ℂ) else 0 := by
+  rw [mfockInner_ket_left]
+  by_cases h : f = g <;> simp [mketM, h]
+
+/-- `R_σ` preserves inner products of basis states (unitary on sector basis spaces): mode-position
+relabeling is a unitary permutation representation, in contrast to particle-label invariance. -/
+theorem Lrelabel_basis_inner_preserved {M : ℕ} (σ : Equiv.Perm (Fin (M + 1))) (f g : OccLabel M) :
+    mfockInner (Lrelabel σ (mketM M f)) (Lrelabel σ (mketM M g)) =
+      mfockInner (mketM M f) (mketM M g) := by
+  rw [Lrelabel_mketM, Lrelabel_mketM, mfockInner_mketM, mfockInner_mketM]
+  simp [(relabelOcc_injective σ).eq_iff]
 
 end CountingCost
