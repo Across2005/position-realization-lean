@@ -465,5 +465,244 @@
     "S": "0.69314718055994530941",
     "ln_chi": "1.38629436111989061883"
   },
+  "particle_label_orbit_bruteforce": [
+    {
+      "s_modes": 2,
+      "N_slots": 1,
+      "labelled_tuples": 2,
+      "distinct_orbits_under_S_N": 2,
+      "stars_and_bars_binomial": 2
+    },
+    {
+      "s_modes": 2,
+      "N_slots": 2,
+      "labelled_tuples": 4,
+      "distinct_orbits_under_S_N": 3,
+      "stars_and_bars_binomial": 3
+    },
+    {
+      "s_modes": 2,
+      "N_slots": 3,
+      "labelled_tuples": 8,
+      "distinct_orbits_under_S_N": 4,
+      "stars_and_bars_binomial": 4
+    },
+    {
+      "s_modes": 2,
+      "N_slots": 4,
+      "labelled_tuples": 16,
+      "distinct_orbits_under_S_N": 5,
+      "stars_and_bars_binomial": 5
+    },
+    {
+      "s_modes": 2,
+      "N_slots": 5,
+      "labelled_tuples": 32,
+      "distinct_orbits_under_S_N": 6,
+      "stars_and_bars_binomial": 6
+    },
+    {
+      "s_modes": 3,
+      "N_slots": 1,
+      "labelled_tuples": 3,
+      "distinct_orbits_under_S_N": 3,
+      "stars_and_bars_binomial": 3
+    },
+    {
+      "s_modes": 3,
+      "N_slots": 2,
+      "labelled_tuples": 9,
+      "distinct_orbits_under_S_N": 6,
+      "stars_and_bars_binomial": 6
+    },
+    {
+      "s_modes": 3,
+      "N_slots": 3,
+      "labelled_tuples": 27,
+      "distinct_orbits_under_S_N": 10,
+      "stars_and_bars_binomial": 10
+    },
+    {
+      "s_modes": 3,
+      "N_slots": 4,
+      "labelled_tuples": 81,
+      "distinct_orbits_under_S_N": 15,
+      "stars_and_bars_binomial": 15
+    },
+    {
+      "s_modes": 3,
+      "N_slots": 5,
+      "labelled_tuples": 243,
+      "distinct_orbits_under_S_N": 21,
+      "stars_and_bars_binomial": 21
+    },
+    {
+      "s_modes": 4,
+      "N_slots": 1,
+      "labelled_tuples": 4,
+      "distinct_orbits_under_S_N": 4,
+      "stars_and_bars_binomial": 4
+    },
+    {
+      "s_modes": 4,
+      "N_slots": 2,
+      "labelled_tuples": 16,
+      "distinct_orbits_under_S_N": 10,
+      "stars_and_bars_binomial": 10
+    },
+    {
+      "s_modes": 4,
+      "N_slots": 3,
+      "labelled_tuples": 64,
+      "distinct_orbits_under_S_N": 20,
+      "stars_and_bars_binomial": 20
+    },
+    {
+      "s_modes": 4,
+      "N_slots": 4,
+      "labelled_tuples": 256,
+      "distinct_orbits_under_S_N": 35,
+      "stars_and_bars_binomial": 35
+    },
+    {
+      "s_modes": 4,
+      "N_slots": 5,
+      "labelled_tuples": 1024,
+      "distinct_orbits_under_S_N": 56,
+      "stars_and_bars_binomial": 56
+    }
+  ],
+  "entropy_extensivity_and_excess": {
+    "samples": [
+      {
+        "rho": 1.0,
+        "N": 100,
+        "bose_per_particle": 1.350600889007,
+        "bose_limit": 1.38629436112,
+        "mb_gibbs_per_particle": 0.967776430432,
+        "mb_gibbs_limit": 1.0,
+        "naive_per_particle_ln_s": 4.605170185988,
+        "excess_exact_formula": 0.38629436112
+      },
+      {
+        "rho": 1.0,
+        "N": 1000,
+        "bose_per_particle": 1.381574846357,
+        "bose_limit": 1.38629436112,
+        "mb_gibbs_per_particle": 0.995627100494,
+        "mb_gibbs_limit": 1.0,
+        "naive_per_particle_ln_s": 6.907755278982,
+        "excess_exact_formula": 0.38629436112
+      },
+      {
+        "rho": 1.0,
+        "N": 10000,
+        "bose_per_particle": 1.385707291639,
+        "bose_limit": 1.38629436112,
+        "mb_gibbs_per_particle": 0.999447588295,
+        "mb_gibbs_limit": 1.0,
+        "naive_per_particle_ln_s": 9.210340371976,
+        "excess_exact_formula": 0.38629436112
+      },
+      {
+        "rho": 1.0,
+        "N": 100000,
+        "bose_per_particle": 1.386224141359,
+        "bose_limit": 1.38629436112,
+        "mb_gibbs_per_particle": 0.999933245979,
+        "mb_gibbs_limit": 1.0,
+        "naive_per_particle_ln_s": 11.51292546497,
+        "excess_exact_formula": 0.38629436112
+      },
+      {
+        "rho": 2.5,
+        "N": 100,
+        "bose_per_particle": 2.060036676918,
+        "bose_limit": 2.093943560048,
+        "mb_gibbs_per_particle": 1.884067162307,
+        "mb_gibbs_limit": 1.916290731874,
+        "naive_per_particle_ln_s": 5.521460917862,
+        "excess_exact_formula": 0.177652828174
+      },
+      {
+        "rho": 2.5,
+        "N": 1000,
+        "bose_per_particle": 2.0894024149,
+        "bose_limit": 2.093943560048,
+        "mb_gibbs_per_particle": 1.911917832368,
+        "mb_gibbs_limit": 1.916290731874,
+        "naive_per_particle_ln_s": 7.824046010856,
+        "excess_exact_formula": 0.177652828174
+      },
+      {
+        "rho": 2.5,
+        "N": 10000,
+        "bose_per_particle": 2.093374324636,
+        "bose_limit": 2.093943560048,
+        "mb_gibbs_per_particle": 1.915738320169,
+        "mb_gibbs_limit": 1.916290731874,
+        "naive_per_particle_ln_s": 10.12663110385,
+        "excess_exact_formula": 0.177652828174
+      },
+      {
+        "rho": 2.5,
+        "N": 100000,
+        "bose_per_particle": 2.093875123665,
+        "bose_limit": 2.093943560048,
+        "mb_gibbs_per_particle": 1.916223977853,
+        "mb_gibbs_limit": 1.916290731874,
+        "naive_per_particle_ln_s": 12.429216196844,
+        "excess_exact_formula": 0.177652828174
+      },
+      {
+        "rho": 10.0,
+        "N": 100,
+        "bose_per_particle": 3.318296874617,
+        "bose_limit": 3.350997070842,
+        "mb_gibbs_per_particle": 3.270361523427,
+        "mb_gibbs_limit": 3.302585092994,
+        "naive_per_particle_ln_s": 6.907755278982,
+        "excess_exact_formula": 0.048411977848
+      },
+      {
+        "rho": 10.0,
+        "N": 1000,
+        "bose_per_particle": 3.346576515488,
+        "bose_limit": 3.350997070842,
+        "mb_gibbs_per_particle": 3.298212193488,
+        "mb_gibbs_limit": 3.302585092994,
+        "naive_per_particle_ln_s": 9.210340371976,
+        "excess_exact_formula": 0.048411977848
+      },
+      {
+        "rho": 10.0,
+        "N": 10000,
+        "bose_per_particle": 3.35043989362,
+        "bose_limit": 3.350997070842,
+        "mb_gibbs_per_particle": 3.302032681289,
+        "mb_gibbs_limit": 3.302585092994,
+        "naive_per_particle_ln_s": 11.51292546497,
+        "excess_exact_formula": 0.048411977848
+      },
+      {
+        "rho": 10.0,
+        "N": 100000,
+        "bose_per_particle": 3.35092984027,
+        "bose_limit": 3.350997070842,
+        "mb_gibbs_per_particle": 3.302518338973,
+        "mb_gibbs_limit": 3.302585092994,
+        "naive_per_particle_ln_s": 13.815510557964,
+        "excess_exact_formula": 0.048411977848
+      }
+    ],
+    "rho_times_Delta_s_convergence_to_half": {
+      "1": 0.38629436,
+      "5": 0.4696467,
+      "10": 0.48411978,
+      "100": 0.49834162,
+      "1000": 0.49983342,
+      "10000": 0.49998333
+    }
+  },
   "all_passed": true
 }
