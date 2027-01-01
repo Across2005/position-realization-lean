@@ -80,21 +80,31 @@
         "CountingCost.risingRatio_le_exp",
         "CountingCost.risingRatio_sandwich",
         "CountingCost.probEntropy_le_log",
-        "CountingCost.probEntropy_uniform"
+        "CountingCost.probEntropy_uniform",
+        "CountingCost.numOp_apply_coord",
+        "CountingCost.numOp_eigen_nat_iff",
+        "CountingCost.numOp_eigenvalue_unique",
+        "CountingCost.labelCount_sum",
+        "CountingCost.labelCount_comp_perm",
+        "CountingCost.relabelOcc_injective",
+        "CountingCost.relabelOcc_eq_self_iff",
+        "CountingCost.relabelOcc_ne_of_value_ne",
+        "CountingCost.mfockInner_mketM",
+        "CountingCost.Lrelabel_basis_inner_preserved"
       ],
-      "count": 16
+      "count": 26
     }
   ],
-  "total_public_theorems": 38,
+  "total_public_theorems": 48,
   "sorry_count": 0,
   "sorryAx": 0,
   "axiom_audit_exit_code": 0,
-  "axiom_results_parsed": 38,
+  "axiom_results_parsed": 48,
   "axioms_observed": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
-  "elapsed_seconds": 120.58,
+  "elapsed_seconds": 121.3,
   "ok": true
 }
