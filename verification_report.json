@@ -1,0 +1,100 @@
+{
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "mathlib_git_rev": "3b2fec77445bc056c5a530b305e8b8bdeceb4d33"
+  },
+  "vendor_compilation": [
+    {
+      "module": "QnPeano",
+      "exit_code": 0,
+      "warnings": 0
+    },
+    {
+      "module": "PhysicsAlgebra",
+      "exit_code": 0,
+      "warnings": 0
+    },
+    {
+      "module": "SupplementaryMath",
+      "exit_code": 0,
+      "warnings": 0
+    },
+    {
+      "module": "QuantumStructures",
+      "exit_code": 0,
+      "warnings": 0
+    }
+  ],
+  "main_modules": [
+    {
+      "module": "PositionRealization",
+      "namespace": "PositionRealization",
+      "exit_code": 0,
+      "warnings": 0,
+      "sorry_tokens": 0,
+      "public_theorems": [
+        "PositionRealization.weightOp_ket",
+        "PositionRealization.adOp_eq_Ushift_comp_weightOp",
+        "PositionRealization.ket_ne_zero",
+        "PositionRealization.devOp_ket",
+        "PositionRealization.devOp_ket_eq_zero_iff",
+        "PositionRealization.adOp_ne_global_smul_Ushift",
+        "PositionRealization.weightOp_comp_Ushift_ne",
+        "PositionRealization.numOp_Ushift_ket",
+        "PositionRealization.NtotM_mketM",
+        "PositionRealization.adM_mketM",
+        "PositionRealization.sum_id_add_single",
+        "PositionRealization.adM_sector_step",
+        "PositionRealization.adM_land_in_succ_sector",
+        "PositionRealization.relabelOcc_apply_self",
+        "PositionRealization.relabelOcc_sum",
+        "PositionRealization.relabelOcc_add_single",
+        "PositionRealization.Lrelabel_mketM",
+        "PositionRealization.Lrelabel_intertwine_NtotM",
+        "PositionRealization.adM_intertwine_relabel",
+        "PositionRealization.sectorBasis_linearIndependent",
+        "PositionRealization.sector_finrank_eq_choose",
+        "PositionRealization.relabeled_sector_finrank_eq_choose"
+      ],
+      "count": 22
+    },
+    {
+      "module": "CountingAndCost",
+      "namespace": "CountingCost",
+      "exit_code": 0,
+      "warnings": 0,
+      "sorry_tokens": 0,
+      "public_theorems": [
+        "CountingCost.shiftIter_eq_ket",
+        "CountingCost.createIter_eq_adOp_pow",
+        "CountingCost.createIter_eq_sqrt_factorial",
+        "CountingCost.createIter_inner_self",
+        "CountingCost.shiftIter_inner_self",
+        "CountingCost.creation_to_shift_inner_ratio",
+        "CountingCost.comm_weightOp_Ushift_ket",
+        "CountingCost.risingProd_eq_ascFactorial",
+        "CountingCost.factorial_mul_choose_eq_ascFactorial",
+        "CountingCost.risingRatio_eq_div",
+        "CountingCost.risingRatio_eq_factorial_choose_div",
+        "CountingCost.one_le_risingRatio",
+        "CountingCost.risingRatio_le_exp",
+        "CountingCost.risingRatio_sandwich",
+        "CountingCost.probEntropy_le_log",
+        "CountingCost.probEntropy_uniform"
+      ],
+      "count": 16
+    }
+  ],
+  "total_public_theorems": 38,
+  "sorry_count": 0,
+  "sorryAx": 0,
+  "axiom_audit_exit_code": 0,
+  "axiom_results_parsed": 38,
+  "axioms_observed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "elapsed_seconds": 120.58,
+  "ok": true
+}
